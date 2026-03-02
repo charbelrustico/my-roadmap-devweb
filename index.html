@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roadmap Développeur Web Débutant v2</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0b0e14;
+    --surface: #13161e;
+    --border: #252836;
+    --text: #e2e4ed;
+    --muted: #6b6f82;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    min-height: 100vh;
+    padding: 3rem 1.5rem 5rem;
+    line-height: 1.65;
+    background-image:
+      radial-gradient(ellipse 50% 30% at 90% 5%, rgba(99,102,241,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 25% at 5% 95%, rgba(34,211,238,0.05) 0%, transparent 55%);
+  }
+
+  .container { max-width: 960px; margin: 0 auto; }
+
+  /* HEADER */
+  header { margin-bottom: 3.5rem; }
+
+  .tag {
+    display: inline-block;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.68rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #6366f1;
+    border: 1px solid #6366f1;
+    padding: 0.25rem 0.75rem;
+    border-radius: 2px;
+    margin-bottom: 1.2rem;
+  }
+
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 0.9rem;
+  }
+
+  h1 em { color: #6366f1; font-style: normal; }
+
+  .subtitle { color: var(--muted); font-size: 1rem; max-width: 560px; }
+
+  /* PARALLEL TRACK NOTICE */
+  .parallel-banner {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    background: rgba(99,102,241,0.07);
+    border: 1px solid rgba(99,102,241,0.25);
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 3rem;
+    font-size: 0.88rem;
+  }
+
+  .parallel-banner .icon { font-size: 1.3rem; flex-shrink: 0; }
+
+  .parallel-banner strong { color: #818cf8; font-weight: 400; }
+
+  /* TRACKS LEGEND */
+  .tracks-row {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 3rem;
+  }
+
+  .track-pill {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 0.35rem 0.9rem;
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+
+  .track-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+
+  /* MODULES GRID */
+  .modules-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  /* MODULE CARD */
+  .module {
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    overflow: hidden;
+    animation: fadeUp 0.5s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .module:nth-child(1) { animation-delay: 0.05s; }
+  .module:nth-child(2) { animation-delay: 0.1s; }
+  .module:nth-child(3) { animation-delay: 0.15s; }
+  .module:nth-child(4) { animation-delay: 0.2s; }
+  .module:nth-child(5) { animation-delay: 0.25s; }
+  .module:nth-child(6) { animation-delay: 0.3s; }
+  .module:nth-child(7) { animation-delay: 0.35s; }
+  .module:nth-child(8) { animation-delay: 0.4s; }
+  .module:nth-child(9) { animation-delay: 0.45s; }
+
+  .module-top {
+    display: flex;
+    align-items: stretch;
+  }
+
+  .module-accent {
+    width: 5px;
+    flex-shrink: 0;
+  }
+
+  .module-main {
+    flex: 1;
+    padding: 1.25rem 1.5rem;
+  }
+
+  .module-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.6rem;
+  }
+
+  .module-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .module-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    flex: 1;
+  }
+
+  .module-duration {
+    font-size: 0.72rem;
+    color: var(--muted);
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 0.2rem 0.6rem;
+    white-space: nowrap;
+  }
+
+  .module-body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+    padding: 0 1.5rem 1.25rem 1.5rem;
+  }
+
+  @media (max-width: 580px) {
+    .module-body { grid-template-columns: 1fr; }
+  }
+
+  .col-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.6rem;
+  }
+
+  .skills-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.38rem;
+  }
+
+  .skills-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.45rem;
+    font-size: 0.87rem;
+    color: var(--text);
+  }
+
+  .skills-list li .arrow {
+    flex-shrink: 0;
+    font-size: 0.75rem;
+    margin-top: 2px;
+  }
+
+  /* Tools inline tags */
+  .tools-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0.5rem;
+  }
+
+  .tool-chip {
+    font-size: 0.72rem;
+    padding: 0.18rem 0.55rem;
+    border-radius: 4px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+
+  /* Project box */
+  .project-box {
+    background: rgba(255,255,255,0.025);
+    border: 1px dashed var(--border);
+    border-radius: 8px;
+    padding: 1rem 1.1rem;
+    height: 100%;
+  }
+
+  .project-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+  }
+
+  .project-name {
+    font-size: 0.9rem;
+    line-height: 1.45;
+    color: var(--text);
+    margin-bottom: 0.4rem;
+  }
+
+  .project-note {
+    font-size: 0.78rem;
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  /* Github badge in parallel */
+  .github-strip {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: rgba(34,211,238,0.05);
+    border-top: 1px solid rgba(34,211,238,0.12);
+    padding: 0.6rem 1.5rem;
+    font-size: 0.8rem;
+    color: #67e8f9;
+  }
+
+  /* FOOTER STATS */
+  .footer-stats {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+    margin-top: 4rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .stat { display: flex; flex-direction: column; gap: 0.2rem; }
+  .stat-val { font-family: 'Syne', sans-serif; font-size: 1.8rem; font-weight: 800; }
+  .stat-label { font-size: 0.78rem; color: var(--muted); }
+
+  /* COLOR PALETTE per module */
+  .c1 { color: #fb923c; } .bg1 { background: #fb923c; }
+  .c2 { color: #22d3ee; } .bg2 { background: #22d3ee; }
+  .c3 { color: #a3e635; } .bg3 { background: #a3e635; }
+  .c4 { color: #f472b6; } .bg4 { background: #f472b6; }
+  .c5 { color: #818cf8; } .bg5 { background: #818cf8; }
+  .c6 { color: #34d399; } .bg6 { background: #34d399; }
+  .c7 { color: #fb7185; } .bg7 { background: #fb7185; }
+  .c8 { color: #c084fc; } .bg8 { background: #c084fc; }
+  .c9 { color: #fbbf24; } .bg9 { background: #fbbf24; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <div class="tag">Apprentissage par projet · Pedagogy roadmap</div>
+    <h1>Roadmap <em>Fullstack</em><br>pour débutant</h1>
+    <p class="subtitle">HTML → CSS → JavaScript → PHP → SQL → Frameworks → WordPress. Un projet par module, GitHub dès le jour 1.</p>
+  </header>
+
+  <div class="parallel-banner">
+    <span class="icon">⚡</span>
+    <div>
+      <strong>Track parallèle tout au long du parcours :</strong> Git & GitHub sont intégrés dès le Module 1 et s'approfondissent au fil des modules. Chaque projet est committé et publié sur GitHub. Les outils (VS Code, terminal, déploiement) s'apprennent <em>en contexte</em>, pas isolément.
+    </div>
+  </div>
+
+  <div class="tracks-row">
+    <div class="track-pill"><div class="track-dot bg1"></div> HTML / CSS</div>
+    <div class="track-pill"><div class="track-dot bg2"></div> JavaScript</div>
+    <div class="track-pill"><div class="track-dot bg4"></div> PHP</div>
+    <div class="track-pill"><div class="track-dot bg3"></div> SQL / MySQL</div>
+    <div class="track-pill"><div class="track-dot bg5"></div> React</div>
+    <div class="track-pill"><div class="track-dot bg6"></div> Laravel</div>
+    <div class="track-pill"><div class="track-dot bg7"></div> WordPress</div>
+    <div class="track-pill"><div class="track-dot" style="background:#22d3ee"></div> Git / Outils (continu)</div>
+  </div>
+
+  <div class="modules-grid">
+
+    <!-- MODULE 1 -->
+    <div class="module">
+      <div class="module-top">
+        <div class="module-accent bg1"></div>
+        <div class="module-main">
+          <div class="module-meta">
+            <span class="module-num">Module 01</span>
+            <span class="module-title c1">HTML & CSS — Structure et style</span>
+            <span class="module-duration">3–4 semaines</span>
+          </div>
+        </div>
+      </div>
+      <div class="module-body">
+        <div>
+          <p class="col-label">Compétences</p>
+          <ul class="skills-list">
+            <li><span class="arrow c1">›</span>HTML sémantique : titres, liens, listes, images, formulaires</li>
+            <li><span class="arrow c1">›</span>CSS : sélecteurs, couleurs, typographie, box model</li>
+            <li><span class="arrow c1">›</span>Flexbox & Grid pour la mise en page</li>
+            <li><span class="arrow c1">›</span>Responsive design (media queries)</li>
+            <li><span class="arrow c1">›</span>Git init, commit, push — création du compte GitHub</li>
+          </ul>
+          <div class="tools-row">
+            <span class="tool-chip">VS Code</span>
+            <span class="tool-chip">Git</span>
+            <span class="tool-chip">GitHub</span>
+            <span class="tool-chip">Terminal (bases)</span>
+          </div>
+        </div>
+        <div>
+          <div class="project-box">
+            <p class="project-label c1">🎯 Projet 1</p>
+            <p class="project-name">Page de présentation personnelle — photo, bio, compétences, liens</p>
+            <p class="project-note">Premier commit GitHub. Design 100% HTML/CSS sans JS.</p>
+          </div>
+        </div>
+      </div>
+      <div class="github-strip">🐙 Premier repo GitHub créé et publié — l'apprenant a son URL en ligne</div>
+    </div>
+
+    <!-- MODULE 2 -->
+    <div class="module">
+      <div class="module-top">
+        <div class="module-accent bg2"></div>
+        <div class="module-main">
+          <div class="module-meta">
+            <span class="module-num">Module 02</span>
+            <span class="module-title c2">JavaScript — Logique et interactivité</span>
+            <span class="module-duration">4–5 semaines</span>
+          </div>
+        </div>
+      </div>
+      <div class="module-body">
+        <div>
+          <p class="col-label">Compétences</p>
+          <ul class="skills-list">
+            <li><span class="arrow c2">›</span>Variables, types, conditions, boucles</li>
+            <li><span class="arrow c2">›</span>Fonctions, tableaux, objets</li>
+            <li><span class="arrow c2">›</span>Manipulation du DOM (querySelector, events)</li>
+            <li><span class="arrow c2">›</span>ES6+ : arrow functions, template literals, destructuration</li>
+            <li><span class="arrow c2">›</span>Fetch API + JSON (appel d'une API externe)</li>
+            <li><span class="arrow c2">›</span>Git branches, merge, bonne pratique de commit</li>
+          </ul>
+        </div>
+        <div>
+          <div class="project-box">
+            <p class="project-label c2">🎯 Projet 2</p>
+            <p class="project-name">App Météo — saisir une ville, afficher météo via API (OpenWeatherMap)</p>
+            <p class="project-note">Appel API + affichage dynamique + gestion d'erreurs. Poussé sur GitHub.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODULE 3 -->
+    <div class="module">
+      <div class="module-top">
+        <div class="module-accent bg4"></div>
+        <div class="module-main">
+          <div class="module-meta">
+            <span class="module-num">Module 03</span>
+            <span class="module-title c4">PHP — Programmation côté serveur</span>
+            <span class="module-duration">4–5 semaines</span>
+          </div>
+        </div>
+      </div>
+      <div class="module-body">
+        <div>
+          <p class="col-label">Compétences</p>
+          <ul class="skills-list">
+            <li><span class="arrow c4">›</span>Syntaxe PHP : variables, conditions, boucles, fonctions</li>
+            <li><span class="arrow c4">›</span>PHP dans le HTML (pages dynamiques)</li>
+            <li><span class="arrow c4">›</span>Formulaires : GET / POST + validation</li>
+            <li><span class="arrow c4">›</span>Sessions et cookies</li>
+            <li><span class="arrow c4">›</span>Include / require, organisation des fichiers</li>
+            <li><span class="arrow c4">›</span>Serveur local avec XAMPP / Laragon</li>
+          </ul>
+          <div class="tools-row">
+            <span class="tool-chip">XAMPP / Laragon</span>
+            <span class="tool-chip">PHP 8</span>
+          </div>
+        </div>
+        <div>
+          <div class="project-box">
+            <p class="project-label c4">🎯 Projet 3</p>
+            <p class="project-name">Site multi-pages PHP — navigation dynamique, formulaire de contact avec validation et envoi d'email</p>
+            <p class="project-note">Première page vraiment "serveur". Repo GitHub dédié.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODULE 4 -->
+    <div class="module">
+      <div class="module-top">
+        <div class="module-accent bg3"></div>
+        <div class="module-main">
+          <div class="module-meta">
+            <span class="module-num">Module 04</span>
+            <span class="module-title c3">MySQL — Bases de données relationnelles</span>
+            <span class="module-duration">3–4 semaines</span>
+          </div>
+        </div>
+      </div>
+      <div class="module-body">
+        <div>
+          <p class="col-label">Compétences</p>
+          <ul class="skills-list">
+            <li><span class="arrow c3">›</span>Modèle relationnel : tables, colonnes, clés primaires/étrangères</li>
+            <li><span class="arrow c3">›</span>SQL : SELECT, INSERT, UPDATE, DELETE</li>
+            <li><span class="arrow c3">›</span>Jointures (JOIN), filtres (WHERE), tri (ORDER BY)</li>
+            <li><span class="arrow c3">›</span>Connexion PHP ↔ MySQL avec PDO</li>
+            <li><span class="arrow c3">›</span>Prévention des injections SQL</li>
+            <li><span class="arrow c3">›</span>phpMyAdmin pour visualiser la DB</li>
+          </ul>
+        </div>
+        <div>
+          <div class="project-box">
+            <p class="project-label c3">🎯 Projet 4</p>
+            <p class="project-name">Système de gestion d'une liste de contacts — CRUD complet (Créer, Lire, Modifier, Supprimer) avec PHP + MySQL</p>
+            <p class="project-note">Premier vrai projet avec base de données. Schéma de DB inclus dans le README GitHub.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODULE 5 — PHP Avancé + Auth -->
+    <div class="module">
+      <div class="module-top">
+        <div class="module-accent bg4"></div>
+        <div class="module-main">
+          <div class="module-meta">
+            <span class="module-num">Module 05</span>
+            <span class="module-title c4">PHP Avancé — Auth & Architecture MVC</span>
+            <span class="module-duration">3–4 semaines</span>
+          </div>
+        </div>
+      </div>
+      <div class="module-body">
+        <div>
+          <p class="col-label">Compétences</p>
+          <ul class="skills-list">
+            <li><span class="arrow c4">›</span>Authentification : inscription, connexion, sessions sécurisées</li>
+            <li><span class="arrow c4">›</span>Hachage de mot de passe (password_hash)</li>
+            <li><span class="arrow c4">›</span>Introduction à l'architecture MVC (Model View Controller)</li>
+            <li><span class="arrow c4">›</span>PHP Orienté Objet (classes, méthodes, héritage)</li>
+            <li><span class="arrow c4">›</span>Composer (gestionnaire de paquets PHP)</li>
+          </ul>
+        </div>
+        <div>
+          <div class="project-box">
+            <p class="project-label c4">🎯 Projet 5</p>
+            <p class="project-name">Mini blog PHP/MySQL — inscription, connexion, création/suppression d'articles selon l'utilisateur connecté</p>
+            <p class="project-note">Architecture MVC maison. Prépare directement à Laravel.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODULE 6 -->
+    <div class="module">
+      <div class="module-top">
+        <div class="module-accent bg5"></div>
+        <div class="module-main">
+          <div class="module-meta">
+            <span class="module-num">Module 06</span>
+            <span class="module-title c5">React — Interfaces modernes</span>
+            <span class="module-duration">5–6 semaines</span>
+          </div>
+        </div>
+      </div>
+      <div class="module-body">
+        <div>
+          <p class="col-label">Compétences</p>
+          <ul class="skills-list">
+            <li><span class="arrow c5">›</span>Composants, props, état (useState, useEffect)</li>
+            <li><span class="arrow c5">›</span>Rendu conditionnel, listes et clés</li>
+            <li><span class="arrow c5">›</span>React Router (navigation multi-pages)</li>
+            <li><span class="arrow c5">›</span>Appels API avec fetch / axios</li>
+            <li><span class="arrow c5">›</span>Tailwind CSS pour le styling</li>
+            <li><span class="arrow c5">›</span>Déploiement sur Vercel</li>
+          </ul>
+          <div class="tools-row">
+            <span class="tool-chip">Vite</span>
+            <span class="tool-chip">Tailwind CSS</span>
+            <span class="tool-chip">Vercel</span>
+          </div>
+        </div>
+        <div>
+          <div class="project-box">
+            <p class="project-label c5">🎯 Projet 6</p>
+            <p class="project-name">Dashboard de tâches — gestion de to-do avec filtres, priorités, données depuis une API REST</p>
+            <p class="project-note">SPA complète déployée sur Vercel + lien dans le profil GitHub.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODULE 7 -->
+    <div class="module">
+      <div class="module-top">
+        <div class="module-accent bg6"></div>
+        <div class="module-main">
+          <div class="module-meta">
+            <span class="module-num">Module 07</span>
+            <span class="module-title c6">Laravel — Framework PHP professionnel</span>
+            <span class="module-duration">6–7 semaines</span>
+          </div>
+        </div>
+      </div>
+      <div class="module-body">
+        <div>
+          <p class="col-label">Compétences</p>
+          <ul class="skills-list">
+            <li><span class="arrow c6">›</span>Installation, structure d'un projet Laravel</li>
+            <li><span class="arrow c6">›</span>Routes, Controllers, Views (Blade)</li>
+            <li><span class="arrow c6">›</span>Eloquent ORM (modèles, relations)</li>
+            <li><span class="arrow c6">›</span>Migrations et Seeders</li>
+            <li><span class="arrow c6">›</span>Authentification avec Laravel Breeze</li>
+            <li><span class="arrow c6">›</span>API REST avec Laravel (optionnel : Sanctum)</li>
+          </ul>
+          <div class="tools-row">
+            <span class="tool-chip">Laravel 11</span>
+            <span class="tool-chip">Blade</span>
+            <span class="tool-chip">Artisan CLI</span>
+            <span class="tool-chip">Railway / Render</span>
+          </div>
+        </div>
+        <div>
+          <div class="project-box">
+            <p class="project-label c6">🎯 Projet 7</p>
+            <p class="project-name">Plateforme de réservation — gestion utilisateurs, créneaux, tableau de bord admin avec authentification complète</p>
+            <p class="project-note">Premier projet fullstack "professionnel". Déployé en ligne.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODULE 8 -->
+    <div class="module">
+      <div class="module-top">
+        <div class="module-accent bg7"></div>
+        <div class="module-main">
+          <div class="module-meta">
+            <span class="module-num">Module 08</span>
+            <span class="module-title c7">WordPress — CMS & développement de thèmes</span>
+            <span class="module-duration">4–5 semaines</span>
+          </div>
+        </div>
+      </div>
+      <div class="module-body">
+        <div>
+          <p class="col-label">Compétences</p>
+          <ul class="skills-list">
+            <li><span class="arrow c7">›</span>Installation et configuration WordPress</li>
+            <li><span class="arrow c7">›</span>Thèmes enfants (child themes)</li>
+            <li><span class="arrow c7">›</span>Développement d'un thème personnalisé (PHP + WP API)</li>
+            <li><span class="arrow c7">›</span>Plugins incontournables (ACF, Yoast, WooCommerce intro)</li>
+            <li><span class="arrow c7">›</span>Types de contenu personnalisés (CPT)</li>
+            <li><span class="arrow c7">›</span>WP REST API — consommer WP depuis React</li>
+          </ul>
+          <div class="tools-row">
+            <span class="tool-chip">LocalWP</span>
+            <span class="tool-chip">ACF Pro</span>
+            <span class="tool-chip">WP CLI</span>
+          </div>
+        </div>
+        <div>
+          <div class="project-box">
+            <p class="project-label c7">🎯 Projet 8</p>
+            <p class="project-name">Site vitrine d'une entreprise fictive avec thème WordPress 100% custom — pages, blog, formulaire de contact</p>
+            <p class="project-note">Logique acquise en PHP/MySQL directement réutilisée dans WP.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODULE 9 — CAPSTONE -->
+    <div class="module">
+      <div class="module-top">
+        <div class="module-accent bg9"></div>
+        <div class="module-main">
+          <div class="module-meta">
+            <span class="module-num">Module 09</span>
+            <span class="module-title c9">Projet Capstone — Portfolio final</span>
+            <span class="module-duration">4–5 semaines</span>
+          </div>
+        </div>
+      </div>
+      <div class="module-body">
+        <div>
+          <p class="col-label">Objectifs</p>
+          <ul class="skills-list">
+            <li><span class="arrow c9">›</span>Choisir une idée de projet personnel ou client réel</li>
+            <li><span class="arrow c9">›</span>Planifier : wireframes, modèle de données, découpage en tickets</li>
+            <li><span class="arrow c9">›</span>Choisir la stack adaptée (Laravel, React, WP…)</li>
+            <li><span class="arrow c9">›</span>Développer, tester, documenter (README complet)</li>
+            <li><span class="arrow c9">›</span>Déployer en production</li>
+            <li><span class="arrow c9">›</span>Présenter comme en situation professionnelle</li>
+          </ul>
+        </div>
+        <div>
+          <div class="project-box">
+            <p class="project-label c9">🏆 Projet Final</p>
+            <p class="project-name">Son idée, son projet — résoudre un vrai problème avec les technos apprises</p>
+            <p class="project-note">Pièce maîtresse du portfolio GitHub. Ce projet = sa carte de visite de développeur.</p>
+          </div>
+        </div>
+      </div>
+      <div class="github-strip" style="color: #fbbf24; border-color: rgba(251,191,36,0.15); background: rgba(251,191,36,0.05)">
+        🏅 À la fin : un GitHub avec 9 projets publics, des projets déployés en ligne et une vraie stack maîtrisée
+      </div>
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer-stats">
+    <div class="stat">
+      <span class="stat-val c1">9</span>
+      <span class="stat-label">Modules</span>
+    </div>
+    <div class="stat">
+      <span class="stat-val c2">9</span>
+      <span class="stat-label">Projets GitHub</span>
+    </div>
+    <div class="stat">
+      <span class="stat-val c4">8–10</span>
+      <span class="stat-label">Mois estimés</span>
+    </div>
+    <div class="stat">
+      <span class="stat-val c5">5</span>
+      <span class="stat-label">Technologies maîtrisées</span>
+    </div>
+    <div class="stat" style="margin-left: auto; text-align: right; max-width: 280px;">
+      <span class="stat-label" style="font-size:0.82rem; line-height: 1.5; color: var(--muted)">HTML → CSS → JS → PHP → MySQL → React → Laravel → WordPress</span>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
